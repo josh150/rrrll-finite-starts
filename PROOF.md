@@ -43,7 +43,7 @@ In n moves, with κ the number of sites read that did not start at phase 0,
 
 ## The model used in the statements
 
-[Model.lean](Model.lean) allows any site, any heading and any phases. [Bridge.lean](Bridge.lean) connects it to the two models used in the proofs.
+[Model.lean](Model.lean) has two models: the RRRLL ant, with any site, heading and phases, and the same ant for a general word (`WordAnt`), in which the two general lower bounds are stated directly. [Bridge.lean](Bridge.lean) connects the first to the model of [window](window) and to the general one with the word RRRLL.
 
 If a start breaks the arrival rule, move the whole picture one site east. This changes the parity of x + y and not the heading, so the moved start meets the rule (`exists_pose`). The moved walk is the walk moved (`Rel.run`), and distances from the starting site do not change.
 
@@ -71,7 +71,7 @@ Measure from the starting site x₀ and write d(t) for the ant's distance at tim
 
 This part, in [word](word), holds for every start and every cyclic word with both letters. Let n be the length of the word, p the fraction of left turns, q = 1 − p and λ² = 1 + 2/(pq).
 
-Sort the sites into *levels* by x + y, counted from the starting site. Each move changes the level by one. A visit *goes through* its level when it arrives from one side and leaves to the other. Whether this takes a left or a right turn depends on whether the ant arrives vertically or horizontally, and that depends only on the parity of the level and the start. So on alternate levels the visits that go through make up a share p and a share q, up to a bounded error at each site.
+Sort the sites into *levels* by x + y, counted from the starting site. Each move changes the level by one. A visit *goes through* its level when it arrives from one side and leaves to the other. Whether this takes a left or a right turn depends on whether the ant arrives vertically or horizontally, and that depends only on the parity of the level and the start. So on alternate levels the visits that go through make up at least a share p and a share q, less a bounded error at each site.
 
 Each move across the gap between two levels has one end at each. Counting the ends on both sides gives, for neighboring levels i and j,
 
@@ -81,7 +81,7 @@ So the visits on one level are at most a fixed multiple of those on the next one
 
     T ≤ K (R + 1) λ^R,
 
-with K set by the word (`WordAnt.time_bound`). So R is at least c log T for every c < 1/log λ and all large T. The larger coordinate difference is at least half the Manhattan distance. For RRRLL, p = 2/5 and λ² = 28/3, which gives every constant below 1/(2 log λ) = 1/log(28/3) (`lower`).
+with K set by the word (`WordAnt.time_bound`). So R is at least c log T for every c < 1/log λ and all large T (`WordAnt.eventually_M1`). The larger coordinate difference is at least half the Manhattan distance. For RRRLL, p = 2/5 and λ² = 28/3, which gives every constant below 1/(2 log λ) = 1/log(28/3) (`lower`).
 
 ## An infinite start from which the ant runs away
 

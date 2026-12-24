@@ -6,7 +6,9 @@ Take a Langton ant on the square grid whose sites tell it to turn right three ti
 
 So from a finite start this ant never builds a highway, and never spreads like √T or any other power of T. That no finite start is an exception cannot be settled by running examples.
 
-Finiteness matters. From one explicit start with infinitely many changed sites, the same ant runs away along a diagonal at constant speed. That is proved here too.
+The lower half holds much more widely. **Every ant of this kind whose rule has both a left and a right turn gets at least logarithmically far, from every start**, finite or not. That is proved here for all such rules at once, with explicit constants.
+
+Finiteness matters for the upper half. From one explicit start with infinitely many changed sites, the same ant runs away along a diagonal at constant speed. That is proved here too.
 
 This extends [rrrll-logarithmic-growth](https://github.com/josh150/rrrll-logarithmic-growth) ([PALOMAR-2026-12-20-000166](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000166)), which proves logarithmic growth from the blank grid only. Its proof files are reused here unchanged.
 
@@ -38,6 +40,17 @@ Logarithms are natural. The constants C and R depend on the start, and the proof
 
 The start in `infinite_escape` has phase 3 on the diagonal sites (−k, −k), k ≥ 0, and phase 0 elsewhere, with the ant at the origin facing north. It is `diagonal` in [Growth.lean](Growth.lean).
 
+### The lower bound for every rule
+
+A rule is a cyclic word W of n letters L and R, such as RRRLL. The model is the same, with phases 0, …, n − 1. Let p be the fraction of the letters that are L, q = 1 − p and λ = √(1 + 2/(pq)). Here distance is **Manhattan distance**, the sum of the two coordinate differences, and M₁(T) is the greatest one at the times 0, …, T. The definitions are in [Model.lean](Model.lean), in the namespace `WordAnt`.
+
+| Lean | Statement, for every word with both letters and **every** start |
+|---|---|
+| `WordAnt.time_bound` | T ≤ K (M₁(T) + 1) λ^M₁(T) for every T. K = A (2npq + 2) λ(λ + 1) / ((λ − 1)² min(p, q)), with A = max(1, (2 − p)/(qλ), (2 − q)/(pλ)). |
+| `WordAnt.eventually_M1` | For every c < 1/log λ: M₁(T) ≥ c log T for all large T. |
+
+For the two-color ant RL, λ = 3 and K = 18. So if that ant has stayed within Manhattan distance R of its start for T moves, then T ≤ 18 (R + 1) 3^R, whatever the colors were at the start. For RRRLL, λ² = 28/3 and K is about 36.97. Both letters are needed: with only one letter the ant goes around a unit square forever (`one_letter` in [word/WordLower.lean](word/WordLower.lean), which is not one of the ten targets).
+
 ### How loose are the constants?
 
 The upper coefficient 1/log(50/49) is about 49.5 and the lower one, 1/log(28/3), about 0.45. Neither is claimed to be sharp. [scripts/simulate.py](scripts/simulate.py) measures M(T) for four starts. This is an illustration, not part of the proof.
@@ -54,7 +67,7 @@ The upper coefficient 1/log(50/49) is about 49.5 and the lower one, 1/log(28/3),
 - Any formula for C or R in terms of the start.
 - That M(T)/log T has a limit, or what it would be.
 - Which sites the ant returns to forever, or how often. `some_site_forever` says only that there is one. The registered blank-grid proof has a stronger statement of this kind: the ant spends at least 2% of its time, less three moves, beside its first unit square.
-- Anything about other rules. The lower bound's proof in [word/WordLower.lean](word/WordLower.lean) works for every cyclic word with both letters, but only its RRRLL case is a target here.
+- An upper bound for any other rule. For many rules there is none of this kind: the two-color ant, for one, is known to build a highway from the blank grid.
 
 ## Why it is true
 
@@ -73,11 +86,11 @@ The lower bound counts how often the ant can cross between neighboring diagonals
 
 **The parity rule.** The face charge used here is in [Hao Ke's Theorem 6.1](https://doi.org/10.5281/zenodo.23844710), in the case, treated after equation (17), where the number of left turns is even. The picture of a path around cell corners goes back to [Gale, Propp, Sutherland and Troubetzkoy](https://arxiv.org/abs/math/9501233), who credit the key idea to Bernd Rümmler.
 
-**The lower bound is not new in kind.** That an ant with both turns leaves every finite region is the theorem Gale and coauthors credit to Bunimovich and Troubetzkoy; see also [Gajardo, Lutfalla and Rao](https://doi.org/10.1007/s11047-025-10018-9), Section 2. For the two-color ant, exponential bounds on the time in a square are in [Hao Ke's escape clock](https://doi.org/10.5281/zenodo.23844652) and [imfinn's Lean proof](https://github.com/imfinn/langton-two-black/tree/09b7576aaf16819cc0595cb70ded8d3bd8789a4c). For every cyclic word with both letters, a logarithmic lower bound already follows from Josh Miller's earlier [separated clocks](https://github.com/josh150/langton-separated-clocks), which has the same base √(28/3) for RRRLL. The proof here is a direct count.
+**The lower bound is not new in kind.** That an ant with both turns leaves every finite region is the theorem Gale and coauthors credit to Bunimovich and Troubetzkoy; see also [Gajardo, Lutfalla and Rao](https://doi.org/10.1007/s11047-025-10018-9), Section 2. For the two-color ant, exponential bounds on the time in a square are in [Hao Ke's escape clock](https://doi.org/10.5281/zenodo.23844652) and [imfinn's Lean proof](https://github.com/imfinn/langton-two-black/tree/09b7576aaf16819cc0595cb70ded8d3bd8789a4c). For every cyclic word with both letters, a logarithmic lower bound already follows from Josh Miller's earlier [separated clocks](https://github.com/josh150/langton-separated-clocks), which has the same base √(28/3) for RRRLL. The proof here is a direct count. What it adds to those clocks is the bound in Manhattan distance, with coefficient 1/log λ in place of the 1/(2 log λ) that they give in the larger coordinate, and an explicit K. For the two-color ant, imfinn's bound is better than ours in the larger coordinate: its coefficient is about 0.87, and ours is about 0.46.
 
 **Other ants from finite starts.** For the two-color ant, Benjamin Gundersen's [Langton's ant need not build a highway](https://github.com/404RubberDuck/langton-ant/tree/01ecfa1) (December 2026) gives by its README a finite start from which the ant spirals outward forever. By `below_powers`, no finite start does the like for RRRLL with a spiral that spreads like a power of T.
 
-**Welsh's open question for LLLRR.** LLLRR is the mirror image of RRRLL, so everything proved here holds for it too, by swapping left and right. That reflection is not in the Lean. Liam Welsh's [Turmite Highway Atlas](https://github.com/lcww1/turmite-highway-atlas/blob/dcfc3e6f136b/OPEN_PROBLEMS.md) (question OP-01, as of 21 December 2026) asks which short rules build a highway from the blank grid, and lists LLLRR as undecided. The registered blank-grid proof already implies that it does not, and `no_highway` extends this to every finite start. Welsh's [return-excursion study](https://github.com/lcww1/turmite-lean/tree/ab58e739d766bbda5ca7f40041e936fc698af038/studies/return-excursions) says that, from any finite seed, having no such repeat is equivalent to three other properties. One is that trips back to their own starting site get arbitrarily wide at arbitrarily late times, which is question OP-08. Taken together the two results would settle OP-08 for LLLRR. We read only that study's README and have not checked its Lean. The same lists contain LLRRL, LRRLL, LRRRL and LLRRR from the blank grid. These start every site at another phase of the cycle, or its mirror image, so they are not finite starts in our sense and are not covered.
+**Welsh's open question for LLLRR.** LLLRR is the mirror image of RRRLL, so everything proved here holds for it too, by swapping left and right. That reflection is not in the Lean. The two general lower bounds cover LLLRR directly. Liam Welsh's [Turmite Highway Atlas](https://github.com/lcww1/turmite-highway-atlas/blob/dcfc3e6f136b/OPEN_PROBLEMS.md) (question OP-01, as of 21 December 2026) asks which short rules build a highway from the blank grid, and lists LLLRR as undecided. The registered blank-grid proof already implies that it does not, and `no_highway` extends this to every finite start. Welsh's [return-excursion study](https://github.com/lcww1/turmite-lean/tree/ab58e739d766bbda5ca7f40041e936fc698af038/studies/return-excursions) says that, from any finite seed, having no such repeat is equivalent to three other properties. One is that trips back to their own starting site get arbitrarily wide at arbitrarily late times, which is question OP-08. Taken together the two results would settle OP-08 for LLLRR. We read only that study's README and have not checked its Lean. The same lists contain LLRRL, LRRLL, LRRRL and LLRRR from the blank grid. These start every site at another phase of the cycle, or its mirror image, so they are not finite starts in our sense and are not covered by the upper bound.
 
 A search of the web and of the repositories above through 24 December 2026 found no earlier proof of an upper bound from every finite start, for this or any other rule whose growth is logarithmic. The search was not exhaustive, and no claim of priority is made.
 
@@ -90,7 +103,7 @@ lake exe cache get
 sh replay.sh
 ```
 
-The [replay](replay.sh) builds everything, prints the axioms of the eight theorems, checks every proof file with `leanchecker`, and compares 300 moves from each of four starts with an independent Python simulation. The theorems use only `propext`, `Classical.choice` and `Quot.sound`. Only [Challenge.lean](Challenge.lean) contains `sorry`: it states the eight theorems without proof, for comparison with [Solution.lean](Solution.lean). [verification](verification/README.md) says what was run on which files, with logs, and what has not been done.
+The [replay](replay.sh) builds everything, prints the axioms of the ten theorems, checks every proof file with `leanchecker`, and compares 300 moves from each of four starts with an independent Python simulation. The theorems use only `propext`, `Classical.choice` and `Quot.sound`. Only [Challenge.lean](Challenge.lean) contains `sorry`: it states the ten theorems without proof, for comparison with [Solution.lean](Solution.lean). [verification](verification/README.md) says what was run on which files, with logs, and what has not been done.
 
 ## Credit
 

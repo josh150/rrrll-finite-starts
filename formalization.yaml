@@ -9,7 +9,7 @@
       "Josh Miller"
     ],
     "license": "MIT",
-    "description": "For the generalized Langton ant RRRLL on the square lattice, from every start with finitely many sites off phase 0 and the ant at any site with any heading, the greatest distance reached by time T is of order log T. It is at most log T/log(50/49) plus a constant set by the start. Such a start therefore never gives a highway. An explicit infinite start gives linear escape."
+    "description": "For the generalized Langton ant RRRLL on the square lattice, from every start with finitely many sites off phase 0 and the ant at any site with any heading, the greatest distance reached by time T is of order log T. It is at most log T/log(50/49) plus a constant set by the start. Such a start therefore never gives a highway. An explicit infinite start gives linear escape. For every cyclic turn rule with both letters and every start, finite or not, the greatest Manhattan distance is at least of order log T, with explicit constants."
   },
   "classification": {
     "arxiv": [
@@ -156,7 +156,7 @@
     }
   ],
   "status": {
-    "scope": "The word RRRLL on the infinite square lattice. The upper bound and its consequences hold for every start with finitely many sites off phase 0, any site and any heading, with constants that depend on the start and are not given by a formula. The lower bound holds for every start. Neither coefficient is claimed to be sharp. The escaping start has infinitely many changed sites.",
+    "scope": "The infinite square lattice. All but the two general lower bounds concern the word RRRLL. The upper bound and its consequences hold for every start with finitely many sites off phase 0, any site and any heading, with constants that depend on the start and are not given by a formula. The lower bound holds for every start, and is also stated for every cyclic word with both letters, in Manhattan distance. Neither coefficient is claimed to be sharp. The escaping start has infinitely many changed sites.",
     "sorry_count": 0,
     "sorry_in_definitions": 0,
     "axioms": [
@@ -190,10 +190,10 @@
     "reviewers": [
       "Anthropic Claude Opus 5.6 (separate sessions)"
     ],
-    "notes": "A separate Claude session reviewed the package on 24 December 2026. It compared the statements with the documents, tested them with its own Lean and Python, and found no error in the theorems. It asked for repairs to the text, which were made, suggested the wording of the escape theorem, and suggested and proved in Lean the theorem on a site visited forever, whose statement the packaging session then checked. It passed the repaired package. It did not go through the blank-grid proof line by line or run the full replay. The estimate from any board and the Lean proof of the lower bound were each checked by another Claude session on 22 December 2026. The reviewers are of the same model family as the author. No person has reviewed the mathematics. The eight Challenge placeholders are intentional and are not part of the proof."
+    "notes": "A separate Claude session reviewed the package on 24 December 2026. It compared the statements with the documents, tested them with its own Lean and Python, and found no error in the theorems. It asked for repairs to the text, which were made, suggested the wording of the escape theorem, and suggested and proved in Lean the theorem on a site visited forever, whose statement the packaging session then checked. It passed the repaired package. It did not go through the blank-grid proof line by line or run the full replay. The estimate from any board and the Lean proof of the lower bound were each checked by another Claude session on 22 December 2026. The reviewers are of the same model family as the author. No person has reviewed the mathematics. The two general lower bounds became public statements after that review. Another separate Claude session then compared their statements and constants with the documents and the written proof, and tested the bound by its own simulation. It did not build the Lean. The ten Challenge placeholders are intentional and are not part of the proof."
   },
   "fidelity": {
-    "divergences": "The proofs use two further models of the same walk, one with unbounded visit counts and one for a general word. Bridge.lean proves that both agree with the model of the statements, after a shift by one site where the arrival rule requires it. Distance is the larger coordinate difference from the starting site. The lower bound is stated as an eventual inequality for each coefficient below 1/log(28/3). Challenge.lean repeats Model.lean and the eight statements verbatim."
+    "divergences": "The RRRLL proofs use two further models of the same walk, one with unbounded visit counts and the general-word model of Model.lean. Bridge.lean proves that both agree with the RRRLL model of the statements, after a shift by one site where the arrival rule requires it. Distance is the larger coordinate difference from the starting site. The lower bound is stated as an eventual inequality for each coefficient below 1/log(28/3). Challenge.lean repeats Model.lean and the ten statements verbatim. The two general lower bounds use the general model and Manhattan distance."
   },
   "alignment": {
     "statements": [
@@ -252,6 +252,20 @@
         "module": "Solution",
         "status": "proved",
         "note": "There is a start with infinitely many changed sites, given explicitly in Growth.lean, from which the ant moves one site along a diagonal every two moves."
+      },
+      {
+        "source": "README.md, The lower bound for every rule",
+        "lean": "WordAnt.time_bound",
+        "module": "Solution",
+        "status": "proved",
+        "note": "For every word with both letters, every start and every T: T is at most K (M+1) lambda^M, with M the greatest Manhattan distance and K, lambda given by the word."
+      },
+      {
+        "source": "README.md, The lower bound for every rule",
+        "lean": "WordAnt.eventually_M1",
+        "module": "Solution",
+        "status": "proved",
+        "note": "For every word with both letters, every start and every c below 1/log lambda, the greatest Manhattan distance is at least c log T for all large T."
       }
     ]
   }

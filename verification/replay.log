@@ -1,10 +1,10 @@
 Lean files tested, SHA-256:
 1029736b5eba74fa3919b8932ea6ccba897220fe54ada6031e6619e52a292276  Bridge.lean
-719411859acd2812c26086cef76d6dcba0b62e833c810343951d4444ec68e5f9  Challenge.lean
+1a92bee2e5c783bcec0f112a48d00785509a6f8f25d768241e8cca900372582f  Challenge.lean
 89fb13c49dcecc338ce7272da73b66f1a2b11d1864369bbbbb7be12cf56c3ee2  Examples.lean
 ca710cde63adab93563055bbf7f78c591e3cc122ca0126446ca16d079c2528ec  Growth.lean
-61f5943c1bbf773ab46b2651c8c82c2ac27c572e6dce760fa1884ba9f7e161c4  Model.lean
-866addcc1ded5e6a9628f93af7858281c3d183d8cdb8d9554c731742b2c95bfe  Solution.lean
+37fea78318827f5628f85cce24ce772206b39d692d57d582dec42c8abb12a137  Model.lean
+9914285bc7671ef3b4ac3e7c11c6aa5df516ac9f3fe801c067d10644e02b9f76  Solution.lean
 e3cee98ad033f8003bea25c94401cdae74f5dccf59cfd4d188a0f0b7d7bfae43  blank/Blocks.lean
 7d51a384bbb852590067df051842878d293035dc1c8662419cdf942f18b5263d  blank/Check.lean
 885078bcc482b63ac6ff4b3ae59955aff9d1c2c4cc2c41aa8254cfe0830cf4fd  blank/Debit.lean
@@ -24,13 +24,13 @@ f26938ccfa6239c1d3b2124c39ed8fd0e7df5385d4ce4773d9a6495ccb6dfbd6  blank/Root1.le
 3ddac0d1c1e130f8853471ce83bc66b69a052e612f2f69d7a8814b85bbbb890f  blank/Traffic.lean
 f1638e31f52c6c023e8e0415bbea13f4b1da6694bdc9e05b2be90e46673a4469  blank/Upper.lean
 ad14d6ff6a4f926b99f111cac76b084a3365d8d6e8c3fb15f26169ec32dc23b6  blank/Visible.lean
+2be5f81b277d790be7410c66dd8f7ec3ff257f1c33e2edd5ff95ebe5e86f1573  scripts/Trace.lean
 150537531885a63cbfe6feab065ba4c498b33f60cbc4ddf001569812fc9d5e9b  window/Window.lean
 13a6e5178f970640ce36bb760fa2d7b1a40dada93ce96d1c3ce93c8cef96a865  window/WindowBlank.lean
 651666cbbf92ef1a18524252ee92fe6d1d94c44fb729d4fce12e1d2ebf0e8f15  window/WindowLocal.lean
 16e3a8eb0fdfda57eeacad6bf6141f0737c00b2d0b2d926ed9176bea462bf21b  word/WordCross.lean
 7295118380a64556e20df18106e87fdd980fd1070b91252c12ad036559e6e8ff  word/WordLower.lean
-99ad97cb0de968d63248b724d268bc0dda13ef138620b2821593f8d561e8c00c  word/WordModel.lean
-2be5f81b277d790be7410c66dd8f7ec3ff257f1c33e2edd5ff95ebe5e86f1573  scripts/Trace.lean
+aa93d4548cfc640f003bf964a09224b10a0c74a46ef4e259e034babecabb007f  word/WordModel.lean
 
 sh replay.sh, from its last build line:
 Build completed successfully (6741 jobs).
@@ -42,6 +42,8 @@ Build completed successfully (6741 jobs).
 'RRRLL.mostly_near' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RRRLL.some_site_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RRRLL.infinite_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordAnt.time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordAnt.eventually_M1' depends on axioms: [propext, Classical.choice, Quot.sound]
 leanchecker replayed all 30 proof modules
 Lean and Python agree on 1208 lines (four starts, 300 moves each)
-All 8 axiom reports and 30 proof sources passed
+All 10 axiom reports and 30 proof sources passed

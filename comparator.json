@@ -9,7 +9,9 @@
     "RRRLL.no_highway",
     "RRRLL.mostly_near",
     "RRRLL.some_site_forever",
-    "RRRLL.infinite_escape"
+    "RRRLL.infinite_escape",
+    "WordAnt.time_bound",
+    "WordAnt.eventually_M1"
   ],
   "permitted_axioms": [
     "propext",

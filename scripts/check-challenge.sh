@@ -43,10 +43,10 @@ python3 - "$work/report.log" <<'PY'
 import re, sys
 from pathlib import Path
 text = Path(sys.argv[1]).read_text()
-assert len(re.findall(r'warning: declaration uses `sorry`', text)) == 8, 'expected exactly eight Challenge placeholders'
-assert len(re.findall(r'warning:', text)) == 8, 'unexpected warnings'
+assert len(re.findall(r'warning: declaration uses `sorry`', text)) == 10, 'expected exactly ten Challenge placeholders'
+assert len(re.findall(r'warning:', text)) == 10, 'unexpected warnings'
 assert 'error:' not in text
-print('Dependency-only canonical Challenge compiled; eight intentional placeholders')
+print('Dependency-only canonical Challenge compiled; ten intentional placeholders')
 PY
 
 # Inspect all transitive Lean sources. This project uses the pinned Mathlib closure.
@@ -65,16 +65,18 @@ for dep in deps:
 print(f'{len(deps)} reported source dependencies belong to the pinned dependency closure or Lean core')
 PYTHON
 
-# The Challenge model must be Model.lean, and its statements those of Growth.lean, verbatim.
+# The Challenge must begin with Model.lean and repeat the proved statements, verbatim.
 python3 - <<'PYTHON'
 import json, re
 from pathlib import Path
-challenge, model, growth = (Path(f + '.lean').read_text() for f in ('Challenge', 'Model', 'Growth'))
-assert challenge.startswith(model.removesuffix('end RRRLL\n').rstrip()), 'Challenge model differs from Model'
-names = [n.removeprefix('RRRLL.') for n in json.loads(Path('comparator.json').read_text())['theorem_names']]
+challenge, model, growth, lower = (Path(f + '.lean').read_text() for f in
+    ('Challenge', 'Model', 'Growth', 'word/WordLower'))
+assert challenge.startswith(model.rstrip()), 'Challenge model differs from Model'
+names = [n.split('.') for n in json.loads(Path('comparator.json').read_text())['theorem_names']]
 def statement(text, name):
     return re.search(r'/-- (?:(?!-/).)*-/\ntheorem ' + name + r' .*? :=(?= by\n|\n)', text, re.S).group(0)
-for name in names:
-    assert statement(challenge, name) == statement(growth, name), name
-print(f'Challenge repeats Model.lean and the {len(names)} statements of Growth.lean, byte for byte')
+for space, name in names:
+    source = growth if space == 'RRRLL' else lower
+    assert statement(challenge, name) == statement(source, name), name
+print(f'Challenge repeats Model.lean and the {len(names)} proved statements, byte for byte')
 PYTHON
