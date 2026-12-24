@@ -1,0 +1,258 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "The RRRLL ant from every finite start",
+    "authors": [
+      "Josh Miller"
+    ],
+    "responsible_maintainers": [
+      "Josh Miller"
+    ],
+    "license": "MIT",
+    "description": "For the generalized Langton ant RRRLL on the square lattice, from every start with finitely many sites off phase 0 and the ant at any site with any heading, the greatest distance reached by time T is of order log T. It is at most log T/log(50/49) plus a constant set by the start. Such a start therefore never gives a highway. An explicit infinite start gives linear escape."
+  },
+  "classification": {
+    "arxiv": [
+      "math.DS",
+      "cs.DM"
+    ],
+    "msc2020": [
+      "37B15",
+      "68Q80"
+    ]
+  },
+  "sources": [
+    {
+      "title": "From time far away to distance, for finite starts",
+      "type": "original-proof",
+      "relationship": "other",
+      "location": "PROOF.md",
+      "note": "Written and formalized by Claude Opus 5.6 under Josh Miller’s direction on 24 December 2026. New here: the step from time to distance, the removal of the arrival rule by a shift, and the corollaries. Also first released here: the estimate from any board in window/ and the Lean proof of the lower bound in word/, both by Claude on 22 December 2026."
+    },
+    {
+      "title": "Logarithmic displacement of the blank RRRLL ant",
+      "authors": [
+        "Josh Miller"
+      ],
+      "type": "other",
+      "relationship": "other",
+      "location": "https://github.com/josh150/rrrll-logarithmic-growth/tree/3379c78",
+      "note": "PALOMAR-2026-12-20-000166. The Lean files in blank/ are copied from it unchanged. It proves the blank-grid case. The mathematics and Lean are by Codex."
+    },
+    {
+      "title": "Optimal separated clocks for cyclic Langton ants",
+      "authors": [
+        "Josh Miller"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "https://github.com/josh150/langton-separated-clocks",
+      "note": "PALOMAR-2026-12-19-000190. For every cyclic word with both letters its clocks already imply a logarithmic lower bound, with the same base for RRRLL. The lower bound here is proved separately by a direct count."
+    },
+    {
+      "title": "Maximal Separated Phase Clocks and Spatial Charges for Cyclic Langton Ants",
+      "authors": [
+        "Hao Ke"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "https://doi.org/10.5281/zenodo.23844710",
+      "note": "The even-left-turn case after equation (17), in Theorem 6.1, is the face parity that the upper bound rests on. The Lean derives it from the walk."
+    },
+    {
+      "title": "Further Travels with My Ant",
+      "authors": [
+        "David Gale",
+        "Jim Propp",
+        "Scott Sutherland",
+        "Serge Troubetzkoy"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "https://arxiv.org/abs/math/9501233",
+      "note": "The picture of a path around cell corners, and unboundedness, which it credits to Bunimovich and Troubetzkoy."
+    },
+    {
+      "title": "Ants on the highway",
+      "authors": [
+        "Anahí Gajardo",
+        "Victor H. Lutfalla",
+        "Michaël Rao"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "https://doi.org/10.1007/s11047-025-10018-9",
+      "note": "Section 2 proves that an ant with both turns leaves every finite region. No rate."
+    },
+    {
+      "title": "An Ant on the Clock: Exponential Escape Bounds for Langton’s Ant",
+      "authors": [
+        "Hao Ke"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "https://doi.org/10.5281/zenodo.23844652",
+      "note": "Exponential bound on the time in a square for the two-color ant."
+    },
+    {
+      "title": "langton-two-black",
+      "authors": [
+        "imfinn"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "location": "https://github.com/imfinn/langton-two-black/tree/09b7576aaf16819cc0595cb70ded8d3bd8789a4c",
+      "note": "Lean bound on the time in a square for the two-color ant, with a better base than Ke's."
+    },
+    {
+      "title": "Turmite autoresearch, slow growers",
+      "authors": [
+        "Tim McNamara"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "location": "https://github.com/timclicks/turmite-autoresearch/blob/7ee107391a15b6ab7bdd7b28ebbfd3288c4457c0/experiments/active/2026-11-survivor-slow-growers/README.md",
+      "note": "Measured slow growth of RRRLL and other rules from the blank grid."
+    },
+    {
+      "title": "Slow ants and the Ising model",
+      "authors": [
+        "rayhandestian"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "location": "https://github.com/rayhandestian/slow-ants/tree/362ea7e0e731ffb04584599e8aca2f2d5facdd85",
+      "note": "A heuristic for logarithmic growth from the blank grid, the corner picture and a parity argument. The passage to the infinite grid is assumed there."
+    },
+    {
+      "title": "Langton's ant need not build a highway",
+      "authors": [
+        "Benjamin Gundersen"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "location": "https://github.com/404RubberDuck/langton-ant/tree/01ecfa1",
+      "note": "For the two-color ant, a finite start with an endless spiral. Only the README was read."
+    },
+    {
+      "title": "Return excursions, in TurmiteLean",
+      "authors": [
+        "Liam Welsh"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "location": "https://github.com/lcww1/turmite-lean/tree/ab58e739d766bbda5ca7f40041e936fc698af038/studies/return-excursions",
+      "note": "Equivalent forms of never repeating up to a shift, for every rule with both turns and any finite pattern. Only the README was read."
+    },
+    {
+      "title": "Turmite Highway Atlas",
+      "authors": [
+        "Liam Welsh"
+      ],
+      "type": "other",
+      "relationship": "background",
+      "location": "https://github.com/lcww1/turmite-highway-atlas/tree/dcfc3e6f136b",
+      "note": "Its open questions OP-01 and OP-08 list LLLRR, the mirror image of RRRLL, from the blank grid."
+    }
+  ],
+  "status": {
+    "scope": "The word RRRLL on the infinite square lattice. The upper bound and its consequences hold for every start with finitely many sites off phase 0, any site and any heading, with constants that depend on the start and are not given by a formula. The lower bound holds for every start. Neither coefficient is claimed to be sharp. The escaping start has infinitely many changed sites.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "models": [
+          "OpenAI Codex",
+          "Anthropic Claude Opus 5.6"
+        ],
+        "framework": "Josh Miller’s Wander project and release preparation",
+        "tool_setup": "Codex wrote the blank-grid proof and its Lean, first gave the lower bound for every cyclic word, and found that a prepared diagonal makes the ant run away. Claude extended the blank-grid estimate to any board in Lean, formalized the lower bound, proved the finite-start theorems and assembled this package.",
+        "prompting_notes": "Prove in Lean that RRRLL grows logarithmically from every finite start, and prepare it as a separate project that builds on the registered blank-grid proof.",
+        "cost": {
+          "wall_time": "not tracked",
+          "spend_usd": "not tracked",
+          "hardware": "Local Lean and remote inference"
+        }
+      }
+    ],
+    "notes": "Josh Miller directed the work and is responsible for the project. AI systems produced the mathematical arguments, the formalization and the package."
+  },
+  "review": {
+    "status": "agent-reviewed",
+    "reviewers": [
+      "Anthropic Claude Opus 5.6 (separate sessions)"
+    ],
+    "notes": "A separate Claude session reviewed the package on 24 December 2026. It compared the statements with the documents, tested them with its own Lean and Python, and found no error in the theorems. It asked for repairs to the text, which were made, suggested the wording of the escape theorem, and suggested and proved in Lean the theorem on a site visited forever, whose statement the packaging session then checked. It passed the repaired package. It did not go through the blank-grid proof line by line or run the full replay. The estimate from any board and the Lean proof of the lower bound were each checked by another Claude session on 22 December 2026. The reviewers are of the same model family as the author. No person has reviewed the mathematics. The eight Challenge placeholders are intentional and are not part of the proof."
+  },
+  "fidelity": {
+    "divergences": "The proofs use two further models of the same walk, one with unbounded visit counts and one for a general word. Bridge.lean proves that both agree with the model of the statements, after a shift by one site where the arrival rule requires it. Distance is the larger coordinate difference from the starting site. The lower bound is stated as an eventual inequality for each coefficient below 1/log(28/3). Challenge.lean repeats Model.lean and the eight statements verbatim."
+  },
+  "alignment": {
+    "statements": [
+      {
+        "source": "README.md, What is proved",
+        "lean": "RRRLL.upper",
+        "module": "Solution",
+        "status": "proved",
+        "note": "Upper bound with coefficient 1/log(50/49) and a constant set by the start."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "RRRLL.lower",
+        "module": "Solution",
+        "status": "proved",
+        "note": "Lower bound for every start and every coefficient below 1/log(28/3), for all large T."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "RRRLL.order",
+        "module": "Solution",
+        "status": "proved",
+        "note": "The greatest distance is of order log T."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "RRRLL.below_powers",
+        "module": "Solution",
+        "status": "proved",
+        "note": "Ratio to every positive power of T tends to zero."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "RRRLL.no_highway",
+        "module": "Solution",
+        "status": "proved",
+        "note": "A path that repeats from some time on, up to a shift, has shift zero."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "RRRLL.mostly_near",
+        "module": "Solution",
+        "status": "proved",
+        "note": "All but a share epsilon of the time, up to a constant, is spent within a distance R set by the start and epsilon."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "RRRLL.some_site_forever",
+        "module": "Solution",
+        "status": "proved",
+        "note": "From every finite start some site is visited at arbitrarily late times."
+      },
+      {
+        "source": "README.md, What is proved",
+        "lean": "RRRLL.infinite_escape",
+        "module": "Solution",
+        "status": "proved",
+        "note": "There is a start with infinitely many changed sites, given explicitly in Growth.lean, from which the ant moves one site along a diagonal every two moves."
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RRRLL.upper",
+    "RRRLL.lower",
+    "RRRLL.order",
+    "RRRLL.below_powers",
+    "RRRLL.no_highway",
+    "RRRLL.mostly_near",
+    "RRRLL.some_site_forever",
+    "RRRLL.infinite_escape"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

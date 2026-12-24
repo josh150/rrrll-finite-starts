@@ -1,0 +1,47 @@
+Lean files tested, SHA-256:
+1029736b5eba74fa3919b8932ea6ccba897220fe54ada6031e6619e52a292276  Bridge.lean
+719411859acd2812c26086cef76d6dcba0b62e833c810343951d4444ec68e5f9  Challenge.lean
+89fb13c49dcecc338ce7272da73b66f1a2b11d1864369bbbbb7be12cf56c3ee2  Examples.lean
+ca710cde63adab93563055bbf7f78c591e3cc122ca0126446ca16d079c2528ec  Growth.lean
+61f5943c1bbf773ab46b2651c8c82c2ac27c572e6dce760fa1884ba9f7e161c4  Model.lean
+866addcc1ded5e6a9628f93af7858281c3d183d8cdb8d9554c731742b2c95bfe  Solution.lean
+e3cee98ad033f8003bea25c94401cdae74f5dccf59cfd4d188a0f0b7d7bfae43  blank/Blocks.lean
+7d51a384bbb852590067df051842878d293035dc1c8662419cdf942f18b5263d  blank/Check.lean
+885078bcc482b63ac6ff4b3ae59955aff9d1c2c4cc2c41aa8254cfe0830cf4fd  blank/Debit.lean
+384f26270b7549b9492e679397331759fc7a15018c793901cb6711a0f2b0fe49  blank/Debt.lean
+19f7c126f31ffcdcbcb524e12734ebedc1fb108c5827683ef61f9eaa959c15e3  blank/Entry.lean
+fe5ece38e766a8b8d714f6ea11ddf7c7b0e14806dfd63dc1b1ad69e8cc699c1c  blank/Geometry.lean
+dadad0346175351f189b564d467d98539bc7701c7dc79215c2e5eaed9d8ee187  blank/Main.lean
+509a4e993f52e7218c83e4da8573530133b004fac7187271768dc20457fecdcc  blank/Packed.lean
+24b108aa46c51af9e466419d23f26844c824ad819d4b7fbaeeac71e9d3d8fe13  blank/Plane.lean
+c5f675b5124c7060f050b38721a2139645127dd189631c96906cb83df1aa9591  blank/Raw.lean
+d274a5b9d975ad2b6b515c340f6795499edf329cc0a4cb53b830908b77217c87  blank/Reduce.lean
+3daf9870fa00ece0b872af9dd55286c724a797195cdd55c9bcfe87492f39761f  blank/Root0.lean
+f26938ccfa6239c1d3b2124c39ed8fd0e7df5385d4ce4773d9a6495ccb6dfbd6  blank/Root1.lean
+6cfdacb124aa22692eba4157d27922fc22865ecfbd02b3cd95f6147cca59d7e8  blank/Runs.lean
+22523c1def4d8388dac48f12f46a8338272ed6632acf6eea85b57883f0dbefbd  blank/Search.lean
+8d31db9fc674867411d6add2bb978adde89b38425b23ce0e5b3211f9a4f9dd5d  blank/Stay.lean
+3ddac0d1c1e130f8853471ce83bc66b69a052e612f2f69d7a8814b85bbbb890f  blank/Traffic.lean
+f1638e31f52c6c023e8e0415bbea13f4b1da6694bdc9e05b2be90e46673a4469  blank/Upper.lean
+ad14d6ff6a4f926b99f111cac76b084a3365d8d6e8c3fb15f26169ec32dc23b6  blank/Visible.lean
+150537531885a63cbfe6feab065ba4c498b33f60cbc4ddf001569812fc9d5e9b  window/Window.lean
+13a6e5178f970640ce36bb760fa2d7b1a40dada93ce96d1c3ce93c8cef96a865  window/WindowBlank.lean
+651666cbbf92ef1a18524252ee92fe6d1d94c44fb729d4fce12e1d2ebf0e8f15  window/WindowLocal.lean
+16e3a8eb0fdfda57eeacad6bf6141f0737c00b2d0b2d926ed9176bea462bf21b  word/WordCross.lean
+7295118380a64556e20df18106e87fdd980fd1070b91252c12ad036559e6e8ff  word/WordLower.lean
+99ad97cb0de968d63248b724d268bc0dda13ef138620b2821593f8d561e8c00c  word/WordModel.lean
+2be5f81b277d790be7410c66dd8f7ec3ff257f1c33e2edd5ff95ebe5e86f1573  scripts/Trace.lean
+
+sh replay.sh, from its last build line:
+Build completed successfully (6741 jobs).
+'RRRLL.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRRLL.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRRLL.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRRLL.below_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRRLL.no_highway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRRLL.mostly_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRRLL.some_site_forever' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RRRLL.infinite_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker replayed all 30 proof modules
+Lean and Python agree on 1208 lines (four starts, 300 moves each)
+All 8 axiom reports and 30 proof sources passed
